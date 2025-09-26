@@ -390,7 +390,6 @@ function checkSolution() {
 }
 
 function solvePuzzle() {
-  // Fill with solution values, keeping fixed style consistent
   const cells = boardEl.querySelectorAll(".cell");
   cells.forEach((cell, i) => {
     const r = Math.floor(i / 9);
@@ -400,6 +399,7 @@ function solvePuzzle() {
     cell.classList.remove("error");
   });
   stopTimer();
+  checkBtn.disabled = true;
 }
 
 function newGame() {
@@ -411,6 +411,7 @@ function newGame() {
   renderPuzzle(puzzle);
   resetMoves();
   startTimer();
+  checkBtn.disabled = false;
 }
 
 function init() {
